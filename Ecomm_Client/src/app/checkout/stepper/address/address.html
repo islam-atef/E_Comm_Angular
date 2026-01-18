@@ -1,0 +1,114 @@
+<form [formGroup]="addressFormGroup" autocomplete="off">
+
+  <!-- Header -->
+  <div>
+    <h2 class="stepper-title">Address Details</h2>
+    <p class="stepper-description">Please enter your shipping address</p>
+  </div>
+
+  <!-- Addresses Options -->
+  <div>
+    <fieldset class="address-options">
+      <h4>Use Address:</h4>
+      @if(addressesCount > 0){
+      <input type="radio" id="defualtAddress" name="addressType" value=0 (change)="onAddressChange($event)"
+        [checked]="eventNumber == '0'" />
+      <label for="defualtAddress">Default Address</label>
+      @for (item of addresses; track $index) {
+      @if($index > 0){
+      <input type="radio" [id]="'existingAddress' + $index" name="addressType" [value]=$index
+        (change)="onAddressChange($event)" [checked]="eventNumber == '$index'" />
+      <label [for]="'existingAddress' + $index">Address {{$index + 1}}</label>
+      }
+      }
+      }
+      @if(addressesCount
+      < 4) { <input type="radio" id="newAddress" name="addressType" value=100 (change)="onAddressChange($event)"
+        [checked]="addressesCount == 0" />
+      <label for="newAddress">New Address</label>
+      }
+    </fieldset>
+  </div>
+
+
+
+  @if(eventNumber != '100'){
+  <!-- Enable and Disable Address Modification -->
+  <div>
+    <input [checked]="IsChecked" type="checkbox" id="modifyAddress" (click)="modifyAddress($event)" />
+    <label for="modifyAddress">Modify User Address</label>
+  </div>
+  <!-- Address Deletion -->
+  <div>
+    <!-- we need a warning popup message -->
+    <button class="btn btn-danger" type="button" (click)="deleteAddress()">Delete Address</button>
+  </div>
+  }
+
+  <!-- Address Fields -->
+  <div>
+    <mat-form-field>
+      <mat-label>Country</mat-label>
+      <input [readonly]="ModifyState" matInput formControlName="country" placeholder="country" required>
+      <span matSuffix
+        *ngIf="addressFormGroup.controls['country'].invalid && addressFormGroup.controls['country'].touched">
+        This field is required
+      </span>
+    </mat-form-field>
+    <br />
+    <mat-form-field>
+      <mat-label>State</mat-label>
+      @if(addressFormGroup.controls['country'].value == 'Egypt'){
+      <input [readonly]="ModifyState" matInput formControlName="state" placeholder="State" required id="state"
+        list="stateList">
+      <datalist id="stateList">
+        <option *ngFor="let state of states" [value]="state"></option>
+      </datalist>
+      <span matSuffix *ngIf="addressFormGroup.controls['state'].invalid && addressFormGroup.controls['state'].touched">
+        This field is required
+      </span>
+      }@else
+      {
+      <input [readonly]="ModifyState" matInput formControlName="state" placeholder="State" required>
+      <span matSuffix *ngIf="addressFormGroup.controls['state'].invalid && addressFormGroup.controls['state'].touched">
+        This field is required
+      </span>
+      }
+
+    </mat-form-field>
+    <br />
+    <mat-form-field>
+      <mat-label>City</mat-label>
+      <input [readonly]="ModifyState" matInput formControlName="city" placeholder="City" required>
+      <span matSuffix *ngIf="addressFormGroup.controls['city'].invalid && addressFormGroup.controls['city'].touched">
+        This field is required
+      </span>
+    </mat-form-field>
+    <br />
+    <mat-form-field>
+      <mat-label>Address</mat-label>
+      <input [readonly]="ModifyState" matInput formControlName="writenAddress" placeholder="Enter your address"
+        required>
+      <span matSuffix
+        *ngIf="addressFormGroup.controls['writenAddress'].invalid && addressFormGroup.controls['writenAddress'].touched">
+        This field is required
+      </span>
+    </mat-form-field>
+    <br />
+    <mat-form-field>
+      <mat-label>Zip Code</mat-label>
+      <input [readonly]="ModifyState" matInput formControlName="zipCode" placeholder="Zip Code">
+    </mat-form-field>
+  </div>
+
+
+  <!-- Next and Back Buttons -->
+  <div>
+    <br />
+    <button class="btn btn-back" type="button" matStepperPrevious (click)="addressBackAction()">Back</button>
+    <button class="btn btn-next" type="button" matStepperNext (click)="addressNextAction()"
+      [disabled]="!addressFormGroup.valid">Next</button>
+    <br />
+  </div>
+
+</form>

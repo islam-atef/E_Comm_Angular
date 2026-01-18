@@ -1,0 +1,46 @@
+.mat-stepper-horizontal {
+  margin-top: 8px;
+}
+
+.stepper-description {
+  font-size: 18px;
+  color: #555;
+  margin-bottom: 16px;
+  margin-left: 30px;
+}
+
+.form-field {
+  display: inline-block;
+
+  .form-field * {
+    display: inline
+  }
+
+  .form-field-label {
+    border-style: groove;
+    border-width: 2px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    background-color: #ebebeb;
+    margin: 0 0 8px 0;
+    padding: 5px;
+  }
+
+  .form-field-input {
+    display: inline-block;
+    width: 100%;
+    padding: 5px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+}
+
+.btn-next {
+  display: inline-block;
+  background-color: #007bff;
+  color: rgb(255, 255, 255);
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}

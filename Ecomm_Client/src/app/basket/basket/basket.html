@@ -1,0 +1,109 @@
+@if(_Basket.id === null){
+<p class="text-center text-danger">Your Basket is Empty</p>
+}@else {
+<div class="container pt-4 flex-container">
+  <div class="basket-container">
+    <table class="table table-hover custom-table">
+      <thead>
+        <tr>
+          <th scope="col">Product</th>
+          <th></th>
+          <th scope="col">Price</th>
+          <th scope="col">Quantity</th>
+          <th scope="col">Coupon</th>
+          <th scope="col">Total</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of _Basket.items; track $index) {
+        <tr>
+          <!-- Product -->
+          <td routerLink="./shop/Product-Details/{{item.id}}" routerLinkActive="Active">
+            <a class="text-dark text-decoration-none">
+              {{item.productName}}
+            </a>
+          </td>
+          <!-- Image -->
+          <td>
+            <img src="https://localhost:7058/{{item.image}}" alt="" class="product-image image-fluid" />
+          </td>
+          <!-- Price -->
+          <td>
+            <p class="text-bold">{{item.price | currency}}</p>
+          </td>
+          <!-- Quantity -->
+          <td>
+            <div class="block quantity">
+              <input type="number" class="form-control" id="cart_quantity" value="1" min="1" max="100"
+                placeholder="{{item.quantity}}" name="cart_quantity" [(ngModel)]="item.quantity"
+                (ngModelChange)="onQuantityChange(item.id,item.quantity)" />
+            </div>
+          </td>
+          <!-- Coupon -->
+          <td>
+            @for (_coupon of Coupons; track $index) {
+            @if(hasProductInCoupon(_coupon, item.id)){
+            <input type="radio" [id]="'Coupon' + $index + ' for ' + item.id" name="ChosenCoupon for {{item.id}}"
+              [value]="_coupon.id" (change)="ApplyCoupon(_coupon, item.id)" />
+            <label [for]="'Coupon' + $index + ' for ' + item.id">{{_coupon.couponCode}} :
+              -({{_coupon.discountAmount * 100}}%)</label>
+            <br />
+            }}
+          </td>
+          <!-- Total -->
+          <td>
+            <p class="text-bold">{{item.price * item.quantity | currency}}</p>
+          </td>
+          <!-- Delete -->
+          <td>
+            <button class="btn btn-danger" (click)="DeleteProductFromBasket(item.id)">
+              <i class="fa fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <div class="order-summary-container">
+    <!-- total cost -->
+    <app-order-total></app-order-total>
+
+    <!-- coupon section -->
+    <div class="container pt-4 " id="CouponContainer">
+      <h4 class="text-bold">Coupon</h4>
+      <div class="container pt-2 flex-container">
+        <input type="text" class="form-control" name="Coupon" #couponCodeInput [(ngModel)]="CouponCode" />
+        <button class="btn btn-primary" (click)="AddCoupon()">Add Coupon</button>
+      </div>
+      <div>
+        <h6 class="text-bold">Applied Coupons</h6>
+        <ul id="CouponList">
+          @for (coupon of Coupons; track $index) {
+          <li>
+            {{coupon.couponCode}}
+            <a class="btn btn-danger" (click)="DeleteCoupon($index)"><i class="fa fa-trash"></i></a>
+            <a class="btn btn-info" (click)="ViewCoupon($index)"><i class="fa fa-info-circle"></i>
+            </a>
+          </li>
+          }@empty {
+          <p>No Coupons Applied</p>
+          }
+        </ul>
+      </div>
+    </div>
+
+
+    <button class="shadow btn custom-btn w-100 m-2" routerLink="/Shop" routerLinkActive="Active">
+      <i class="fa-solid fa-shopping-bag text-wight"></i>
+      Continue Shopping
+    </button>
+    <button class="shadow btn custom-btn w-100  m-2" (click)="processToCheckout()">
+      <i class="fa-solid fa-bag-shopping text-wight"></i>
+      Proceed to Checkout
+    </button>
+
+  </div>
+</div>
+}

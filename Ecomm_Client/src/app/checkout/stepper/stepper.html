@@ -1,0 +1,18 @@
+<mat-stepper [linear]="true" #stepper>
+  <mat-step [stepControl]=" UserInfoFormGroup">
+    <app-user-information [UserInfoFormGroup]="UserInfoFormGroup"></app-user-information>
+  </mat-step>
+
+  <mat-step [stepControl]="AddressFormGroup">
+    <app-address [addressFormGroup]="AddressFormGroup"></app-address>
+  </mat-step>
+
+  <mat-step [stepControl]="ShippingInstructionFormGroup">
+    <app-shipping-instruction [ShippingInstructionFormGroup]="ShippingInstructionFormGroup"></app-shipping-instruction>
+  </mat-step>
+
+  <mat-step [stepControl]="PaymentFormGroup">
+    <app-payment [shippingInstruction]="ShippingInstructionFormGroup" [address]="AddressFormGroup"
+      [paymentForm]="PaymentFormGroup" [userInfo]="UserInfoFormGroup">></app-payment>
+  </mat-step>
+</mat-stepper>

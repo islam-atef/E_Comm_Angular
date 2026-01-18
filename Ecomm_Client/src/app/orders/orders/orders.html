@@ -1,0 +1,33 @@
+<div class=" container mr-5">
+  <h2 class="text-center mb-5 mt-5">My Orders</h2>
+  <div class="row">
+    <div class="col-12">
+      <div class="table-container">
+        <table class="table table-hover custom-table">
+          <thead>
+            <tr>
+              <th scope="col">Order ID</th>
+              <th scope="col">Order Date</th>
+              <th scope="col">Order Status</th>
+              <th scope="col">Total Price</th>
+              <th scope="col">Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (order of Orders; track $index) {
+            <tr>
+              <td>{{ order.orderId }}</td>
+              <td>{{ order.orderDate | date: 'medium' }}</td>
+              <td>{{ order.orderStatus }}</td>
+              <td>{{ order.total | currency }}</td>
+              <td>
+                <a [routerLink]="['/Order/OrderItem']" [queryParams]="{ orderId: order.orderId }"
+                  routerLinkActive="Active" class="btn btn-primary btn-sm">View Order Details</a>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

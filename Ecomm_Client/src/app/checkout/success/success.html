@@ -1,0 +1,31 @@
+<div class="container mr-5">
+  <div>
+    <i class="fa far fa-check-circle fa-5x" style="color: rgb(34, 196, 34);"></i>
+  </div>
+  <div>
+    <h2>Thank you, Your order has been successfully placed</h2>
+    <p class=" mb-4">
+      You will receive an email confirmation shortly, please check your inbox
+      \n Your order number is: {{OrderId}} \n
+    </p>
+    <button class="btn btn-outline-success" routerLink="./orders/item" [queryParams]="{id:OrderId}"
+      routerLinkActive="Active">
+      View Order</button>
+  </div>
+</div>
+<!-- Scrollable modal -->
+<div class="modal-dialog modal-dialog-scrollable">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h1 class="modal-title fs-5" id="staticBackdropLabel">Modal title</h1>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+    <div class="modal-body">
+      ...
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      <button type="button" class="btn btn-primary">Understood</button>
+    </div>
+  </div>
+</div>

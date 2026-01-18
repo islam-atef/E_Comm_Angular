@@ -1,0 +1,66 @@
+<nav class="navbar navbar-expand-lg navbar-light" id="navbar">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/">
+      <img src="./favicon.ico" alt="" class="logo" />
+      <i class="text-wight">E-Commerce</i>
+    </a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav mr-auto">
+        <li class="nav-item">
+          <a routerLink="/" class="nav-link" routerLinkActive="Active" [routerLinkActiveOptions]="{ exact: true }">
+            Home
+          </a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/Shop" class="nav-link" routerLinkActive="Active">
+            Shopping
+          </a>
+      </ul>
+      <!-- The form-inline-mx-auto class is used to center the form -->
+      <form class="form-inline-mx-auto">
+        <div class="input-group">
+          <!-- The input-group class is used to control the search bar -->
+          <input type="text" class="form-control" placeholder="Search ...." name="" id="inputSearch" />
+          <!-- The input-group is used to combine the input and button -->
+          <div class="input-group-append">
+            <button class="btn btn-light" id="btnSearch" type="submit">
+              <i class="material-icons" style="color:dimgray;">search</i>
+            </button>
+          </div>
+        </div>
+      </form>
+      <ul class="navbar-nav ml-auto align-items-center">
+        <li class="nav-item">
+          <a href="" class="material-icons" routerLink="Basket" routerLinkActive="Active">
+            <i class="material-icons">
+              shopping_cart
+            </i>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a (click)="ToggleDropdown()" class="nav-link dropdown-toggle" id="navbarDropdown" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <i class="material-icons">account_circle</i>
+          </a>
+          <div [ngClass]="{show: visible}" class="dropdown-menu dropdown-menu-righr" aria-labelledby="navbarDropdown">
+            @if(checkLoginStatus()){
+            <a class="dropdown-item" routerLink="/Order">
+              My Orders<i class="fa fa-list" style="margin-left: 20px; "></i>
+            </a>
+            <a class=" dropdown-item" (click)="Logout()" style="cursor: pointer">
+              Logout<i class="fa fa-sign-in" style="margin-left: 20px; "></i>
+            </a>
+            }@else {
+            <a class="dropdown-item" routerLink="/Account/Register">
+              Register <i class="fa fa-user-plus " style="margin-left: 20px; "></i>
+            </a>
+            <a class=" dropdown-item" routerLink="/Account/Sign-In">
+              Login<i class="fa fa-sign-in" style="margin-left: 20px; "></i>
+            </a>
+            }
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

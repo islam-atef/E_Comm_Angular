@@ -1,0 +1,52 @@
+<h3>All Categories List</h3>
+<p class="text-muted mb-3 fs-6  ">Category Number is ({{ categories.length }})</p>
+<div class="d-flex justify-content-center align-items-center">
+  <div class="border rounded p-3 overflow-auto" style="max-height: 240px; max-width: 90%;">
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-1 g-3">
+      @for (c of categories; track c.id; let i = $index) {
+      <div class="col d-flex">
+        <div class="list-group-item w-100 d-flex justify-content-between align-items-center"
+          (click)="selectCategory(c)">
+          <span class="text-truncate me-2">
+            {{ i + 1 }}. Category Name : {{ c.name }} - Category Id : {{ c.id }}.
+          </span>
+          <span class="badge bg-primary rounded-pill flex-shrink-0">{{c.products?.length  || 0}}</span>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+</div>
+<br>
+<div class="category-content">
+  <nav class="navbar navbar-expand-lg navbar-light bg-light mb-3">
+    <div class="container-fluid">
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" (click)="selectAction('info')">Information</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" (click)="selectAction('update')">Update</a>
+          </li>
+        </ul>
+        <form class=" d-flex" #nestedNavSearchForm="ngForm" role="search"
+          (ngSubmit)="searchByName(nestedNavSearchForm.value.search)">
+          <label for="search" class="text-start fs-6 mt-2 l " id="nestedNavSearchLabel">Search By Category
+            Name</label>
+          <input class="form-control me-2" type="search" placeholder="..." aria-label="Search" name="search" ngModel>
+          <button class="btn btn-outline-success" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+  <div class="category-content-view">
+    @if(select_action === 'info'){
+    <app-get-byid-page [category]="selectedCategory" (deleteFlag)="onActionSuccess($event)"></app-get-byid-page>
+    }
+    @else{
+    <app-update-page [category]="selectedCategory" (updateFlag)="onActionSuccess($event)">
+    </app-update-page>
+    }
+  </div>
+</div>

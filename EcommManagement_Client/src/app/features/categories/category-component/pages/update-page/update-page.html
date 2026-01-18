@@ -1,0 +1,33 @@
+  <form [formGroup]="updateFormGroup" autocomplete="off">
+    <!-- Header -->
+    <div>
+      <h2>Update Category</h2>
+      <p class="text-truncate">Please fill the form to update the category</p>
+    </div>
+    <!-- Form Body -->
+    <div class="row g-3">
+      <div>
+        <label for="id" class="form-label">Category Id</label>
+        <input type="text" class="form-control" id="id" name="id" formControlName="id" readonly>
+      </div>
+      <div class="col-12">
+        <label for="name" class="form-label">Category Name</label>
+        <input type="text" class="form-control" id="name" name="name" formControlName="name">
+        @if(updateFormGroup.get('name')?.invalid == true){
+        <span class="text-danger">this field is required</span>
+        }
+      </div>
+      <div class="col-12">
+        <label for="description" class="form-label">Category Description</label>
+        <input type="text" class="form-control" id="description" name="description" formControlName="description">
+        @if(updateFormGroup.get('description')?.invalid == true){
+        <span class="text-danger">this field is required</span>
+        }
+      </div>
+    </div>
+    <div>
+      <button class="btn btn-primary mt-3" type="submit" (click)="updateCategory()"
+        [disabled]="!updateFormGroup.valid">Update
+        Category</button>
+    </div>
+  </form>

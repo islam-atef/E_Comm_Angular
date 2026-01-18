@@ -1,0 +1,55 @@
+<section class="pt-5">
+  <div class="form-container">
+    <form id="form" class="form" [formGroup]="formGroup" (ngSubmit)="Submit()">
+      <h2>Register</h2>
+
+      <div class="form-control">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter Username" formControlName="userName"
+          [class.is-valid]="_userName.valid" [class.is-invalid]="_userName.invalid && _userName.touched">
+        @if(_userName.invalid == true){
+        <span class="text-danger">{{_userName.errors}}</span>}
+      </div>
+
+      <div class="form-control">
+        <label for="displayName">Displayname</label>
+        <input type="text" id="displayName" placeholder="Enter DisplayName" formControlName="displayName"
+          [class.is-valid]="_displayName.valid" [class.is-invalid]="_displayName.invalid && _displayName.touched">
+        @if(_displayName.invalid == true){
+        <span class="text-danger">{{_displayName}}</span>}
+      </div>
+
+      <div class="form-control">
+        <label for="email">Email</label>
+        <input type="text" id="email" placeholder="Enter email" formControlName="email" [class.is-valid]="_email.valid"
+          [class.is-invalid]="_email.invalid && _email.touched">
+        @if(_email.invalid == true){
+        <span class="text-danger">{{_email.errors}}</span>
+        }
+      </div>
+
+      <div class="form-control">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter password" formControlName="password"
+          [class.is-valid]="_password.valid" [class.is-invalid]="_password.invalid && _password.touched">
+        @if(_password.invalid == true){
+        <span class="text-danger">{{_password.errors}}</span>
+        }
+      </div>
+
+      <div class="form-control">
+        <label for="password2">Confirm Password</label>
+        <input type="password" id="password2" placeholder="Enter password again" formControlName="confirmPassword"
+          [class.is-valid]="_confirmPassword.valid"
+          [class.is-invalid]="_confirmPassword.invalid && _confirmPassword.touched">
+        @if(_confirmPassword.invalid == true){
+        <span class="text-danger">{{_confirmPassword.errors}}</span>
+        }
+      </div>
+
+      <div>
+        <button class="btn btn-primary" [disabled]="!formGroup.valid">Submit</button>
+      </div>
+    </form>
+  </div>
+</section>

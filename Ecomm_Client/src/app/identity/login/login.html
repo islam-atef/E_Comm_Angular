@@ -1,0 +1,59 @@
+<section class="pt-5">
+  <div class="form-container">
+    <form id="form" class="form" [formGroup]="formGroup" (ngSubmit)="Login()">
+      <h2 class="text-center">Login</h2>
+      <div class="form-control">
+        <label for="userAccount">Username Or Email</label>
+        <input type="text" id="userAccount" placeholder="Enter Username Or Email" formControlName="userAccount"
+          [class.is-valid]="_userAccount.valid" [class.is-invalid]="_userAccount.invalid && _userAccount.touched">
+        @if(_userAccount.invalid && _userAccount.errors['required']){
+        <span class="text-danger"> This field is required</span>
+        }
+      </div>
+      <div class="form-control">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter password" formControlName="password"
+          [class.is-valid]="_password.valid" [class.is-invalid]="_password.invalid && _password.touched">
+        @if(_password.invalid && _password.errors['required']){
+        <span class="text-danger"> This field is required</span>
+        }
+      </div>
+      <div>
+        <button class="btn btn-primary" [disabled]="!formGroup.valid">
+          <i class="fa fa-sign-in"></i> Login
+        </button>
+      </div>
+      <div class="form-group pt-34">
+        <div class="d-flex justify-content-between aline-items-center">
+          <button class="btn btn-link" routerLink="./Register" routerLinkActive="Active">
+            Create new Account
+          </button>
+          <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#ForgetPWModal">
+            Forget Password
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+  <!-- Modal -->
+  <div class="modal fade" id="ForgetPWModal" tabindex="-1" role="dialog" aria-labelledby="ForgetPWModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="ForgetPWModalLabel">Modal title</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <input type="text" class="text form-control" [(ngModel)]="emailModel" name="emailModel" placeholder="Email">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary" (click)="ForgetPassword()">Send Email</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

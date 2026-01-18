@@ -1,0 +1,18 @@
+<nav aria-label="Page navigation example" class="d-flex justify-content-center">
+  <ul class="pagination">
+    <li class="page-item">
+      <button class="page-link" (click)="changePage(1)" aria-label="Previous" [hidden]="currentPage == 1">
+        <span aria-hidden="true">&laquo;</span>
+      </button>
+    </li>
+    @for (item of displayedPages; track $index) {
+    <li class="page-item"><button class="page-link" (click)="changePage(item)">{{item}}</button>
+    </li>
+    }
+    <li class="page-item">
+      <button class="page-link" (click)="changePage(totalCount)" aria-label="Next" [hidden]="currentPage == totalCount">
+        <span aria-hidden="true">&raquo;</span>
+      </button>
+    </li>
+  </ul>
+</nav>

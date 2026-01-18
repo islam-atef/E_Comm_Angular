@@ -1,0 +1,48 @@
+<form [formGroup]="UserInfoFormGroup" autocomplete="off">
+  <div class="stepper-header">
+    <h2 class="stepper-title">User Information</h2>
+    <p class="stepper-description">Please fill in your user information</p>
+  </div>
+
+  <div class="modify-user-info">
+    <input type="checkbox" id="modify" (change)="toggleEdit($event)" [checked]="IsChecked">
+    <label for="modify">Modify User information</label>
+  </div>
+
+  <div>
+    <mat-form-field appearance="fill">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email" required [readonly]=true>
+    </mat-form-field>
+    <br />
+    <mat-form-field appearance="fill">
+      <mat-label>Full Name</mat-label>
+      <input matInput formControlName="fullname" required [readonly]="ModifyState">
+      <span matSuffix
+        *ngIf="UserInfoFormGroup.controls['fullname'].invalid && UserInfoFormGroup.controls['fullname'].touched">
+        This field is required
+      </span>
+    </mat-form-field>
+    <br />
+    <mat-form-field appearance="fill">
+      <mat-label>Phone Number (1)</mat-label>
+      <input matInput formControlName="first_PhoneNumber" required [readonly]="ModifyState">
+      <span matSuffix
+        *ngIf="UserInfoFormGroup.controls['first_PhoneNumber'].invalid && UserInfoFormGroup.controls['first_PhoneNumber'].touched">
+        This field is required
+      </span>
+    </mat-form-field>
+    <br />
+    <mat-form-field appearance="fill">
+      <mat-label>Phone Number (2)</mat-label>
+      <input matInput formControlName="second_PhoneNumber" [readonly]="ModifyState">
+    </mat-form-field>
+  </div>
+
+  <div>
+    <button mat-raised-button color="primary" matStepperNext type="button" (click)="nextAction()" class="btn btn-next"
+      [disabled]="!UserInfoFormGroup.valid">
+      Next
+    </button>
+  </div>
+</form>

@@ -1,0 +1,6 @@
+<pagination
+  [itemsPerPage]="productParams.pageSize"
+  [totalItems]="totalCount"
+  [boundaryLinks]="true"
+  (pageChanged)="OnPageChange($event.page)"
+></pagination>

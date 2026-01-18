@@ -1,0 +1,32 @@
+<form [formGroup]="ShippingInstructionFormGroup" autocomplete="off">
+  <div>
+    <label>Used Delivery Method:</label>
+    <br />
+    <mat-radio-group formControlName="deliveryMethod" aria-label="Select an option" (change)="onMethodChange($event)"
+      required>
+      @for (item of methods; track $index) {
+      <mat-radio-button [value]=item.deliveryMethodCode>
+        {{ item.deliveryMethodName }} : ({{ item.deliveryMethodCost | currency }})
+      </mat-radio-button>
+      }
+    </mat-radio-group>
+  </div>
+
+  <mat-label>Method Description : </mat-label>
+  <p id="description_Box">{{selectedMethodDescription}}</p>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Method Description</mat-label>
+    <input id="instructions_Box" matInput formControlName="instructions" type="text"
+      placeholder="Delivery Instruction !">
+  </mat-form-field>
+
+  <!-- Next and Back Buttons -->
+  <div>
+    <br />
+    <button class="btn btn-back" type="button" matStepperPrevious (click)="deliveryBackAction()">Back</button>
+    <button class="btn btn-next" type="button" matStepperNext (click)="deliveryNextAction()"
+      [disabled]="!ShippingInstructionFormGroup.valid">Next</button>
+    <br />
+  </div>
+</form>

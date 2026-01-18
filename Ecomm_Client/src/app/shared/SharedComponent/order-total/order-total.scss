@@ -1,0 +1,17 @@
+.order-summary {
+  background-color: #65b2ff;
+  color: #fcfcfc;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 15px;
+  border-radius: 10px 10px 0px 0px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  font-weight: bold;
+
+  .order-details {
+    color: #fcfcfc;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    border-radius: 0px 0px 10px 10px;
+  }
+}

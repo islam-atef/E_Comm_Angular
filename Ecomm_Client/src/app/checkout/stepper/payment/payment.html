@@ -1,0 +1,28 @@
+<form [formGroup]="paymentForm">
+  <!-- payment methods -->
+  <div>
+    <label>Used Delivery Method:</label>
+    <br />
+    <mat-radio-group formControlName="paymentMethod" aria-label="Select an option" required
+      (change)="onMethodChange($event)">
+      @for (item of paymentMethods; track $index) {
+      <mat-radio-button [value]=item.id>
+        {{item.name}}
+      </mat-radio-button>
+      }
+    </mat-radio-group>
+  </div>
+  <!-- different payment methods components -->
+  <div>
+    <form (ngSubmit)="SubmitAction()">
+      <div *ngIf="elements" id="payment-element"></div>
+      <button type="submit">Submit Payment</button>
+    </form>
+  </div>
+  <!-- Next and Back Buttons -->
+  <div>
+    <br />
+    <button class="btn btn-back" type="button" matStepperPrevious (click)="paymentBackAction()">Back</button>
+    <br />
+  </div>
+</form>

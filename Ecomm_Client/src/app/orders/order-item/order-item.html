@@ -1,0 +1,122 @@
+<div>
+  <!-- Order Details -->
+  <div class="container pt-4 flex-container">
+    <h2 class="text-center pt-4">Order Details</h2>
+    <h5 class="text-center">Order ID: {{Order.orderId}}</h5>
+    <h5 class="text-center">Order Date: {{Order.orderDate | date:'medium'}}</h5>
+    <h5 class="text-center">Order Status: {{Order.orderStatus }}</h5>
+  </div>
+  <div id="orderDetails">
+    <!-- Buyer Information -->
+    <div>
+      <h5>Buyer Information</h5>
+      <p class="text-bold">Name: {{Order.buyerName}} </p>
+      <p class="text-bold">Phone: {{Order.buyerPhoneNumber}} </p>
+      <h6>Address :-</h6>
+      <p class="text-bold">
+        Country: {{Order.shippingAddress.country}}<br>,
+        State: {{Order.shippingAddress.state}},
+        City: {{Order.shippingAddress.city}}<br>,
+        User Address: {{Order.shippingAddress.writenAddress}}<br>,
+        Zip Code: {{Order.shippingAddress.zipCode}}
+      </p>
+    </div>
+    <!-- Delivery Information -->
+    <div>
+      <div class="ml-5">
+        <h5>Delivery Information</h5>
+        <p class="text-bold">Delivery Company: {{Order.orderDelivaryCompany}} </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table of items in the order -->
+  <div class="basket-container" id="orderItems">
+    <table class="table table-hover custom-table">
+      <thead>
+        <tr>
+          <th scope="col">Product</th><!-- Product -->
+          <th scope="col">Image</th><!-- Image -->
+          <th scope="col">Price</th><!-- Price -->
+          <th scope="col">Quantity</th><!-- Quantity -->
+          <th scope="col">Coupon</th><!-- Coupon -->
+          <th scope="col">Total</th><!-- Total -->
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of Order.orderItems; track $index) {
+        <tr>
+          <!-- Product -->
+          <td [routerLink]="['/shop/Product-Details', item.id]" routerLinkActive="Active">
+            <a class="text-dark text-decoration-none">
+              {{item.productName}}
+            </a>
+          </td>
+          <!-- Image -->
+          <td>
+            <img src="https://localhost:7058/{{item.image}}" alt="" class="product-image image-fluid" />
+          </td>
+          <!-- Price -->
+          <td>
+            <p class="text-bold">{{item.price | currency}}</p>
+          </td>
+          <!-- Quantity -->
+          <td>
+            <div class="block quantity">
+              <p class="text-bold">{{item.quantity}}</p>
+            </div>
+          </td>
+          <!-- Coupon -->
+          <td>
+            <ng-container>
+              @if(item.coupon != null) {
+              <p class="text-bold text-success">{{item.coupon.couponCode}} : {{item.coupon.discountAmount | percent}}
+              </p>
+              }@else {
+              <p class="text-bold text-danger">No Coupon</p>
+              }
+            </ng-container>
+          </td>
+          <!-- Total -->
+          <td>
+            <p class="text-bold">{{item.price * item.quantity | currency}}</p>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <!-- total cost -->
+  <div id="totalCost" class="font-weight-bold">
+    <ul class="list-unstyled mb4">
+      <li class="d-flex justify-content-between py-3 border-bottom">
+        <strong>Order Subtotal</strong>
+        <strong>{{Order.subtotal|currency}}</strong>
+      </li>
+      <li class="d-flex justify-content-between py-3 border-bottom">
+        <strong>Shipping Cost</strong>
+        <strong>
+          {{Order.deliveryCost|currency}}
+        </strong>
+      </li>
+      <li class="d-flex justify-content-between py-3 border-bottom">
+        <strong>Total</strong>
+        <strong>{{Order.total|currency}}</strong>
+      </li>
+      <li class="d-flex justify-content-between py-3 border-bottom">
+        <strong>payment Method</strong>
+        <strong>{{Order.buyerPaymentMethod}}</strong>
+      </li>
+      <li class="d-flex justify-content-between py-3 border-bottom">
+        <strong>Payment Status</strong>
+        <strong>{{Order.orderPaymentStatus}}</strong>
+      </li>
+    </ul>
+
+  </div>
+  <!-- continue shopping -->
+  <div class="text-center mb-4" id="continueShopping" routerLink="/Shop" routerLinkActive="Active" class=" text-white">
+    <i class="fa-solid fa-shopping-bag text-wight"></i>
+    Continue Shopping
+  </div>
+</div>

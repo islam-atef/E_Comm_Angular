@@ -1,0 +1,45 @@
+:root {
+  --product-sidebar-width: 260px;
+  /* adjust as needed */
+  --app-header-height: 64px;
+  /* if you have a fixed header, keep in sync */
+}
+
+.product-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Sidebar column */
+.product-layout .product-sidebar {
+  flex: 0 0 var(--product-sidebar-width);
+  /* fixed width */
+  width: var(--product-sidebar-width);
+  box-sizing: border-box;
+  /* If you want the sidebar to stay visible while scrolling */
+  position: sticky;
+  top: var(--app-header-height);
+  height: calc(100vh - var(--app-header-height));
+  overflow-y: auto;
+  z-index: 100;
+  /* ensure header can be above if header z-index > 100 */
+}
+
+/* Main content column — always starts to the right of the sidebar */
+.product-layout .product-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  /* prevents overflow with long children */
+  padding: 1rem;
+  box-sizing: border-box;
+  z-index: 0;
+}
+
+/* Safety: ensure sidebar isn't absolutely positioned elsewhere */
+.product-layout .product-sidebar,
+.product-layout .product-sidebar * {
+  position: static !important;
+}

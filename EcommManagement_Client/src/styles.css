@@ -1,0 +1,74 @@
+/* You can add global styles to this file, and also import other style files */
+@import "@coreui/coreui/dist/css/coreui.min.css";
+/* Optional, if you use <i class="cil-..."> icons from the docs: */
+@import "@coreui/icons/css/all.min.css";
+
+/* or css/free.min.css depending on version */
+:root {
+  --app-header-height: 56px;
+  /* your real navbar height */
+}
+
+/* Fixed header + spacer */
+.header-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--app-header-height);
+  z-index: 2000;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+}
+
+.app-spacer {
+  height: var(--app-header-height);
+}
+
+/* IMPORTANT: avoid double push */
+.app-body {
+  padding-top: 0 !important;
+}
+
+/* remove the old padding-top approach */
+
+/* Sidebar fixed UNDER the header */
+.category-sidebar .sidebar {
+  position: fixed !important;
+  /* beat CoreUI defaults */
+  top: var(--app-header-height) !important;
+  left: 0;
+  bottom: 0;
+  overflow: auto;
+  z-index: 100;
+  background: #fff;
+  margin-top: 0 !important;
+  /* in case CoreUI adds any */
+}
+
+.product-sidebar .sidebar {
+  position: fixed !important;
+  /* beat CoreUI defaults */
+  top: var(--app-header-height) !important;
+  left: 0;
+  bottom: 0;
+  overflow: auto;
+  z-index: 100;
+  background: #fff;
+  margin-top: 0 !important;
+  /* in case CoreUI adds any */
+}
+
+/* Content shifted to the right of the sidebar */
+.product-content {
+  margin-left: var(--sidebar-width);
+  padding: 1rem;
+}
+
+@media (max-width: 992px) {
+  :root {
+    --sidebar-width: 64px;
+  }
+
+  /* matches narrow-unfoldable */
+}

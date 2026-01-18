@@ -1,0 +1,35 @@
+/* global resets */
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+/* sticky header */
+.header-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 2000;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+}
+
+/* main area grows and starts AFTER header */
+.app-body {
+  flex: 1;
+}
+
+/* keep all sidebars below header */
+.sidebar,
+.category-sidebar,
+.product-sidebar,
+.side-nav,
+.offcanvas {
+  z-index: 100;
+}
